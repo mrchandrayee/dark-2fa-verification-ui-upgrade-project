@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080a14"><title>Dark 2FA Verification UI Upgrade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<main class="page">
+<header class="hero"><h1>DARK 2FA VERIFICATION<br>UI UPGRADE</h1><p>HTML | CSS | JS</p></header>
+<section class="comparison">
+<article class="demo"><h2>BASIC 2FA UI</h2>
+<div class="auth-card basic-card" id="basicCard">
+  <div class="shield basic-shield"><svg viewBox="0 0 24 24"><path d="M12 2 20 5v6c0 5.2-3.5 9-8 11-4.5-2-8-5.8-8-11V5l8-3Z"/><path d="M9.5 11.5V10a2.5 2.5 0 0 1 5 0v1.5M9 11.5h6v5H9z"/></svg></div>
+  <h3>Two-Factor Authentication</h3><p class="description">Enter the 6-digit code from your<br> authentication app.</p>
+  <div class="otp basic-otp" data-otp="basic" aria-label="Basic six digit verification code">
+    <input inputmode="numeric" maxlength="1" aria-label="Digit 1"><input inputmode="numeric" maxlength="1" aria-label="Digit 2"><input inputmode="numeric" maxlength="1" aria-label="Digit 3"><input inputmode="numeric" maxlength="1" aria-label="Digit 4"><input inputmode="numeric" maxlength="1" aria-label="Digit 5"><input inputmode="numeric" maxlength="1" aria-label="Digit 6">
+  </div>
+  <button class="basic-verify" type="button" data-verify="basic">Verify</button>
+  <p class="resend-line">Didn't receive the code? <button type="button" data-resend="basic">Resend</button></p>
+  <div class="basic-result" id="basicResult" aria-live="polite">● &nbsp; Verification Successful</div>
+</div>
+</article>
+<article class="demo"><h2>PREMIUM 2FA UI</h2>
+<div class="auth-card premium-card" id="premiumCard">
+  <div class="premium-top"><button class="back-btn" type="button" aria-label="Back">‹</button><span class="secure"><span>♢</span> SECURE</span></div>
+  <div class="security-orb"><svg viewBox="0 0 24 24"><path d="M12 2 20 5v6c0 5.2-3.5 9-8 11-4.5-2-8-5.8-8-11V5l8-3Z"/><rect x="8.5" y="10" width="7" height="6" rx="1.2"/><path d="M10 10V8.8a2 2 0 0 1 4 0V10"/></svg></div>
+  <h3>Two-Factor Authentication</h3><p class="description">Enter the 6-digit code from your<br> authentication app.</p>
+  <div class="otp premium-otp" data-otp="premium" aria-label="Premium six digit verification code">
+    <input inputmode="numeric" maxlength="1" aria-label="Digit 1"><input inputmode="numeric" maxlength="1" aria-label="Digit 2"><input inputmode="numeric" maxlength="1" aria-label="Digit 3"><input inputmode="numeric" maxlength="1" aria-label="Digit 4"><input inputmode="numeric" maxlength="1" aria-label="Digit 5"><input inputmode="numeric" maxlength="1" aria-label="Digit 6">
+  </div>
+  <div class="timer">◷ &nbsp;Code expires in <strong id="countdown">00:30</strong></div>
+  <div class="resend-wrapper"><button class="resend-premium" type="button" data-resend="premium" disabled>Resend code</button></div>
+  <button class="verify-btn" id="premiumVerify" type="button"><span class="verify-text">Verify &amp; Continue</span><span class="arrow">→</span><span class="loader"></span></button>
+  <div class="alternative">Use another method</div>
+  <div class="alternative-methods">
+    <button type="button" data-method="qr">▧ &nbsp; Scan QR Code</button>
+    <button type="button" data-method="sms">▣ &nbsp; Text Message</button>
+  </div>
+  <div class="premium-success-view" id="premiumSuccess" hidden>
+    <div class="success-circle">✓</div><h3>Verification Successful</h3><p>Your account is now securely verified.</p>
+    <button type="button" class="success-done">Continue to Dashboard</button>
+  </div>
+</div>
+</article>
+</section>
+<p class="follow">FOLLOW FOR MORE UI INSPIRATION</p>
+<footer>DARK TWO-FACTOR AUTHENTICATION · BASIC VS PREMIUM</footer>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="js/app.js"></script>
+</body></html>
